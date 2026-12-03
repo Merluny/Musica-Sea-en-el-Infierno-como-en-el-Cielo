@@ -3,17 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0d0817">
 <meta name="description" content="Soundtrack oficial de la novela Sea en el Infierno como en el Cielo, de Fabiola Díaz: piezas originales que acompañan la lectura.">
 <link rel="canonical" href="https://seaenelinfiernocomoenelcielo.vercel.app/soundtrack-oficial.html">
-<title>Soundtrack Oficial — Sea en el Infierno como en el Cielo</title>
+<title>Soundtrack Oficial | Sea en el Infierno como en el Cielo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0d0817; --ink:#efe9f7; --ink-dim:#a99cc2;
+    --bg:#0d0817; --ink:#efe9f7; --ink-dim:#b3a7ca;
     --gold:#caa46c; --lavender:#a58fd0; --rule:rgba(255,255,255,.12);
+    --bar-h:150px;
   }
   *{box-sizing:border-box;}
+  [hidden]{ display:none !important; }
   body{
     margin:0; min-height:100vh; background:var(--bg); color:var(--ink);
     font-family:'EB Garamond', serif; font-size:19px; line-height:1.7;
@@ -23,13 +27,16 @@
                       radial-gradient(1px 1px at 40% 80%, rgba(255,255,255,.3), transparent),
                       radial-gradient(1px 1px at 90% 20%, rgba(255,255,255,.4), transparent);
   }
-  .wrap{ max-width:480px; width:100%; text-align:center; padding:48px 20px 56px; }
-  @media(min-width:700px){
-    .wrap{ max-width:680px; }
+  .wrap{ max-width:480px; width:100%; text-align:center; padding:48px 20px calc(var(--bar-h) + 40px); }
+  @media(min-width:760px){ .wrap{ max-width:980px; } }
+  .narrow{ max-width:680px; margin-left:auto; margin-right:auto; }
+  .sr-only{
+    position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden;
+    clip:rect(0,0,0,0); white-space:nowrap; border:0;
   }
   .eyebrow{
     font-family:'Cinzel',serif; font-size:12px; letter-spacing:.18em; text-transform:uppercase;
-    color:var(--lavender); margin-bottom:10px;
+    color:var(--lavender); margin:0 0 10px;
   }
   h1{
     font-family:'Cinzel',serif; font-size:clamp(26px,4.5vw,34px); letter-spacing:.04em; font-weight:500;
@@ -40,36 +47,10 @@
     background:linear-gradient(90deg,#f0c9a0,#d8b8e8 55%,#a8c5e8);
     -webkit-background-clip:text; background-clip:text; color:transparent;
   }
-  .desc{
-    font-size:1em; color:var(--ink); line-height:1.85; text-align:justify;
-    margin:0 0 20px;
-  }
+  .desc{ font-size:1em; color:var(--ink); line-height:1.85; text-align:justify; margin:0 0 20px; }
   .intro{
     font-style:italic; color:var(--ink); font-size:1.05em; line-height:1.85;
-    margin:0 0 44px; border-top:1px solid var(--rule); padding-top:24px; text-align:justify;
-  }
-  .track-list{ display:flex; flex-direction:column; gap:32px; }
-  .track-card{ text-align:center; }
-  .track-cover{
-    width:min(280px, 74vw); border-radius:4px;
-    filter:drop-shadow(0 18px 40px rgba(0,0,0,.55)); margin-bottom:16px;
-  }
-  .track-title{
-    font-family:'Cinzel',serif; font-size:20px; letter-spacing:.03em;
-    color:var(--ink); margin-bottom:8px;
-  }
-  .track-note{ font-size:14px; color:var(--lavender); font-style:italic; margin-bottom:18px; }
-  .play-btn{
-    display:inline-flex; align-items:center; gap:10px; font-family:'Cinzel',serif;
-    font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:#0d0817;
-    background:linear-gradient(120deg,#caa46c,#8c6fb0); border:none; border-radius:2px;
-    padding:13px 24px; cursor:pointer; transition:transform .3s ease, box-shadow .3s ease;
-  }
-  .play-btn:hover{ transform:translateY(-2px); box-shadow:0 10px 24px rgba(180,140,200,.35); }
-  .divider{ width:60%; height:1px; background:var(--rule); margin:0 auto; }
-  .footer-mark{
-    margin-top:44px; font-family:'Cinzel',serif; font-size:10px; letter-spacing:.12em;
-    color:var(--ink-dim); text-transform:uppercase;
+    margin:0 auto 36px; border-top:1px solid var(--rule); padding-top:24px; text-align:justify;
   }
 
   /* Navegación superior */
@@ -96,59 +77,155 @@
   .nav-link:hover{ color:var(--gold); }
   .btn{
     font-family:'Cinzel',serif; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
-    text-decoration:none; min-height:48px; padding:0 26px; border-radius:2px;
-    display:inline-flex; align-items:center; justify-content:center;
+    text-decoration:none; min-height:48px; padding:0 26px; border-radius:2px; cursor:pointer;
+    display:inline-flex; align-items:center; justify-content:center; gap:10px; border:0;
     transition:transform .35s ease, box-shadow .35s ease, border-color .35s ease, color .35s ease;
   }
   .btn.primary{ background:linear-gradient(120deg,#caa46c,#8c6fb0); color:#0d0817; font-weight:600; }
   .btn.primary:hover{ transform:translateY(-2px); box-shadow:0 10px 24px rgba(180,140,200,.35); }
   .btn.secondary{ border:1px solid rgba(255,255,255,.28); color:var(--ink); background:transparent; }
   .btn.secondary:hover{ border-color:var(--gold); color:var(--gold); }
+  .btn.small{ min-height:44px; padding:0 14px; font-size:11px; letter-spacing:.1em; }
+  .btn.large{ min-height:56px; padding:0 30px; font-size:13px; }
   .topnav .btn{ min-height:44px; padding:0 18px; font-size:11px; }
-  a:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
+  .btn svg{ width:16px; height:16px; fill:currentColor; flex:none; }
+  a:focus-visible, button:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
   @media(max-width:520px){
     .topbar-in{ justify-content:center; }
     .brand{ font-size:12px; text-align:center; }
     .topnav{ width:100%; justify-content:center; }
   }
 
-  /* Llamada a la acción */
+  /* Acciones sobre la lista */
+  .actions{ display:flex; flex-direction:column; align-items:center; gap:18px; margin:0 auto 36px; }
+  .album-btns{ display:flex; flex-direction:column; gap:12px; width:100%; max-width:380px; }
+  .album-btns[hidden]{ display:none; }
+  .album-btns .btn{ width:100%; }
+  @media(min-width:760px){
+    .album-btns{ flex-direction:row; max-width:none; justify-content:center; }
+    .album-btns .btn{ width:auto; }
+  }
+
+  /* Interruptor de reproducción continua */
+  .switch{
+    position:relative; display:inline-flex; align-items:center; gap:10px; min-height:44px; cursor:pointer;
+    font-family:'Cinzel',serif; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink);
+  }
+  .switch input{ position:absolute; opacity:0; left:0; top:0; width:44px; height:44px; margin:0; cursor:pointer; }
+  .switch-ui{
+    position:relative; width:42px; height:24px; border-radius:12px; flex:none;
+    background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.3); transition:background .25s ease;
+    pointer-events:none;
+  }
+  .switch-ui::after{
+    content:''; position:absolute; top:2px; left:2px; width:18px; height:18px; border-radius:50%;
+    background:var(--ink); transition:transform .25s ease, background .25s ease;
+  }
+  .switch input:checked + .switch-ui{ background:linear-gradient(120deg,#caa46c,#8c6fb0); border-color:transparent; }
+  .switch input:checked + .switch-ui::after{ transform:translateX(18px); background:#0d0817; }
+  .switch input:focus-visible + .switch-ui{ outline:2px solid var(--gold); outline-offset:3px; }
+
+  /* Lista: tabla en escritorio */
+  .songs-table{ width:100%; border-collapse:collapse; table-layout:fixed; text-align:left; }
+  .songs-table th, .songs-table td{ padding:16px 12px; vertical-align:top; border-top:1px solid var(--rule); }
+  .songs-table thead th{
+    font-family:'Cinzel',serif; font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    font-weight:400; color:var(--lavender); border-top:0; border-bottom:1px solid rgba(201,168,122,.3);
+  }
+  .songs-table tbody tr, .card{ scroll-margin-top:120px; }
+  .songs-table tbody tr{ transition:background .3s ease; }
+  .songs-table tbody tr.is-current{ background:rgba(202,164,108,.09); box-shadow:inset 3px 0 0 var(--gold); }
+  .col-cover{ width:112px; } .col-num{ width:48px; } .col-title{ width:21%; }
+  .col-act{ width:190px; }
+  .t-cover{ width:88px; height:88px; border-radius:3px; display:block; filter:drop-shadow(0 8px 18px rgba(0,0,0,.5)); }
+  .t-num{ font-family:'Cinzel',serif; color:var(--gold); font-size:18px; }
+  .t-title{ font-family:'Cinzel',serif; font-size:17px; letter-spacing:.03em; font-weight:400; color:var(--ink); line-height:1.45; }
+  .t-text{ font-size:17px; line-height:1.6; color:var(--ink); }
+  .t-act{ display:flex; flex-direction:column; gap:8px; align-items:stretch; }
+  .t-act .btn{ width:100%; }
+
+  /* Lista: tarjetas en celular */
+  .cards{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:26px; }
+  .card{
+    text-align:center; padding:26px 18px 24px; border:1px solid var(--rule); border-radius:4px;
+    background:rgba(255,255,255,.02); transition:background .3s ease, border-color .3s ease;
+  }
+  .card.is-current{ border-color:rgba(202,164,108,.6); background:rgba(202,164,108,.08); }
+  .c-cover{
+    width:min(260px,70vw); height:auto; aspect-ratio:1; border-radius:4px; display:block; margin:0 auto 16px;
+    filter:drop-shadow(0 16px 34px rgba(0,0,0,.55));
+  }
+  .c-num{ font-family:'Cinzel',serif; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); margin:0 0 4px; }
+  .c-title{ font-family:'Cinzel',serif; font-size:20px; letter-spacing:.03em; font-weight:400; color:var(--ink); margin:0 0 16px; line-height:1.4; }
+  .c-dl{ margin:0 0 20px; text-align:left; }
+  .c-dl dt{ font-family:'Cinzel',serif; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--lavender); margin-top:12px; }
+  .c-dl dd{ margin:2px 0 0; font-size:17px; line-height:1.6; }
+  .c-act{ display:flex; flex-direction:column; gap:10px; max-width:340px; margin:0 auto; }
+  .c-act .btn{ width:100%; }
+  .pending{ font-style:italic; color:var(--ink-dim); }
+
+  /* Reproductor fijo */
+  .player{
+    position:fixed; left:0; right:0; bottom:0; z-index:40;
+    background:rgba(8,5,15,.97); border-top:1px solid rgba(201,168,122,.35);
+    padding:8px 16px calc(8px + env(safe-area-inset-bottom));
+  }
+  .player-in{ max-width:680px; margin:0 auto; display:flex; flex-direction:column; gap:2px; }
+  .np{ margin:0; text-align:center; line-height:1.25; min-height:2.4em; }
+  .np-state{ display:block; font-family:'Cinzel',serif; font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--lavender); }
+  .np-title{ display:block; font-family:'Cinzel',serif; font-size:15px; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .prog{ display:flex; align-items:center; gap:10px; }
+  .time{ font-family:'Cinzel',serif; font-size:11px; letter-spacing:.06em; color:var(--ink-dim); min-width:40px; font-variant-numeric:tabular-nums; }
+  .time.end{ text-align:right; }
+  .range{ -webkit-appearance:none; appearance:none; flex:1; min-width:0; height:32px; background:transparent; margin:0; cursor:pointer; --p:0%; }
+  .range::-webkit-slider-runnable-track{ height:4px; border-radius:2px; background:linear-gradient(90deg,var(--gold) var(--p),rgba(255,255,255,.2) var(--p)); }
+  .range::-moz-range-track{ height:4px; border-radius:2px; background:rgba(255,255,255,.2); }
+  .range::-moz-range-progress{ height:4px; border-radius:2px; background:var(--gold); }
+  .range::-webkit-slider-thumb{ -webkit-appearance:none; width:16px; height:16px; border-radius:50%; background:var(--gold); border:0; margin-top:-6px; box-shadow:0 0 8px rgba(202,164,108,.6); }
+  .range::-moz-range-thumb{ width:16px; height:16px; border-radius:50%; background:var(--gold); border:0; box-shadow:0 0 8px rgba(202,164,108,.6); }
+  .range:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; border-radius:4px; }
+  .range:disabled{ opacity:.45; cursor:default; }
+  .ctrls{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .ctrl-group{ display:flex; align-items:center; gap:10px; }
+  .ctrls .switch{ font-size:10px; letter-spacing:.06em; line-height:1.25; gap:8px; max-width:150px; }
+  @media(min-width:760px){
+    .ctrls{ justify-content:center; gap:34px; }
+    .ctrls .switch{ font-size:11px; letter-spacing:.1em; max-width:none; }
+  }
+  .ctrl{
+    width:44px; height:44px; border-radius:50%; border:1px solid rgba(255,255,255,.25); background:transparent;
+    color:var(--ink); display:inline-flex; align-items:center; justify-content:center; cursor:pointer;
+    transition:border-color .25s ease, color .25s ease;
+  }
+  .ctrl:hover{ border-color:var(--gold); color:var(--gold); }
+  .ctrl svg{ width:20px; height:20px; fill:currentColor; }
+  .ctrl.main{ width:52px; height:52px; border:0; background:linear-gradient(120deg,#caa46c,#8c6fb0); color:#0d0817; }
+  .ctrl.main:hover{ color:#0d0817; box-shadow:0 8px 20px rgba(180,140,200,.35); }
+  .ctrl.main svg{ width:24px; height:24px; }
+  .ctrl:disabled{ opacity:.4; cursor:default; }
+
+  /* Llamada a la acción y pie */
   .cta{ margin-top:48px; padding-top:36px; border-top:1px solid var(--rule); }
   .cta-text{ font-style:italic; font-size:1.1em; line-height:1.7; margin:0 0 26px; }
   .cta-btns{ display:flex; flex-direction:column; gap:14px; align-items:stretch; max-width:340px; margin:0 auto; }
-  @media(min-width:600px){
-    .cta-btns{ flex-direction:row; justify-content:center; max-width:none; }
+  @media(min-width:600px){ .cta-btns{ flex-direction:row; justify-content:center; max-width:none; } }
+  .credits{ margin-top:40px; font-size:16px; line-height:1.7; color:var(--ink-dim); }
+  .credits p{ margin:0 0 4px; }
+  .footer-mark{
+    margin-top:28px; font-family:'Cinzel',serif; font-size:11px; letter-spacing:.12em;
+    color:var(--ink-dim); text-transform:uppercase;
   }
   .footer-home{
-    display:inline-flex; align-items:center; min-height:44px; padding:0 14px; margin-top:20px;
+    display:inline-flex; align-items:center; min-height:44px; padding:0 14px; margin-top:12px;
     font-family:'Cinzel',serif; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
     color:var(--lavender); text-decoration:none;
   }
   .footer-home:hover{ color:var(--gold); }
+  noscript p{ color:var(--gold); }
 
-  /* Barra de progreso */
-  .seek{
-    position:relative; width:min(280px,74vw); height:28px; margin:14px auto 0; cursor:pointer;
-    touch-action:none; -webkit-tap-highlight-color:transparent; outline:none;
-  }
-  .seek::before{
-    content:''; position:absolute; left:0; right:0; top:50%; height:3px; margin-top:-1.5px;
-    background:rgba(255,255,255,.14); border-radius:2px;
-  }
-  .seek-fill{
-    position:absolute; left:0; top:50%; height:3px; margin-top:-1.5px; width:0;
-    background:linear-gradient(90deg,#caa46c,#a58fd0); border-radius:2px;
-  }
-  .seek-knob{
-    position:absolute; top:50%; left:0; width:11px; height:11px; margin:-5.5px 0 0 -5.5px;
-    border-radius:50%; background:#caa46c; box-shadow:0 0 8px rgba(202,164,108,.6);
-    opacity:0; transition:opacity .25s ease;
-  }
-  .seek.active .seek-knob, .seek:hover .seek-knob, .seek:focus-visible .seek-knob{ opacity:1; }
-  .seek:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; border-radius:4px; }
-  .seek-time{
-    display:flex; justify-content:space-between; width:min(280px,74vw); margin:0 auto;
-    font-family:'Cinzel',serif; font-size:11px; letter-spacing:.08em; color:var(--ink-dim);
+  @media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; }
+    .btn.primary:hover{ transform:none; }
   }
 </style>
 </head>
@@ -162,126 +239,29 @@
       </div>
     </nav>
   </header>
-  <div class="wrap">
+
+  <main class="wrap" id="contenido">
     <p class="eyebrow">Original Book Soundtrack</p>
     <h1>Soundtrack <em>Oficial</em></h1>
 
-    <p class="desc">Sea en el Infierno como en el Cielo cuenta también con un soundtrack original, una experiencia sonora paralela a la obra literaria, concebida para acompañar la lectura. No es música de fondo. Algunas piezas son instrumentales que narran acontecimientos o estados emocionales de los personajes. En otras, se incorpora letra tomada directamente del libro, y remiten a capítulos específicos.</p>
-    <p class="desc">La música describe personalidades de los personajes o momentos determinados de la trama. Las letras vienen del propio universo del libro. Algunas tienen letra hasta en tres idiomas, porque esta es una historia de vocación universal.</p>
-    <p class="desc">Fabiola Díaz estuvo a cargo de la dirección creativa y narrativa de la experiencia sonora. La producción musical está hecha con herramientas de inteligencia artificial.</p>
-
-    <p class="intro">Este es el punto de entrada al soundtrack oficial de Sea en el Infierno como en el Cielo. Paulatinamente se irán integrando canciones relacionadas al libro. Escucha aquí las piezas ya disponibles.</p>
-
-    <div class="track-list">
-
-      <div class="track-card">
-        <img class="track-cover" src="tema-principal-cover.jpg" alt="Sea en el Infierno como en el Cielo">
-        <p class="track-title">Sea en el Infierno como en el Cielo</p>
-        <button class="play-btn" id="play-1" type="button">
-          <span id="icon-1">▶</span><span id="label-1">Reproducir</span>
-        </button>
-        <div class="seek" id="seek-1" role="slider" tabindex="0" aria-label="Progreso de la pieza" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0:00">
-          <div class="seek-fill" id="fill-1"></div><div class="seek-knob" id="knob-1"></div>
-        </div>
-        <div class="seek-time"><span id="cur-1">0:00</span><span id="dur-1">--:--</span></div>
-        <audio id="audio-1" src="tema-principal.mp3" preload="metadata"></audio>
-      </div>
-
-      <div class="divider"></div>
-
-      <div class="track-card">
-        <img class="track-cover" src="the-weight-of-wonder-malakh-cover.jpg" alt="The Weight of Wonder - Malakh">
-        <p class="track-title">The Weight of Wonder — Malakh</p>
-        <button class="play-btn" id="play-2" type="button">
-          <span id="icon-2">▶</span><span id="label-2">Reproducir</span>
-        </button>
-        <div class="seek" id="seek-2" role="slider" tabindex="0" aria-label="Progreso de la pieza" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0:00">
-          <div class="seek-fill" id="fill-2"></div><div class="seek-knob" id="knob-2"></div>
-        </div>
-        <div class="seek-time"><span id="cur-2">0:00</span><span id="dur-2">--:--</span></div>
-        <audio id="audio-2" src="the-weight-of-wonder-malakh.mp3" preload="metadata"></audio>
-      </div>
-
-      <div class="divider"></div>
-
-      <div class="track-card">
-        <img class="track-cover" src="angelique-cover.jpg" alt="Angélique">
-        <p class="track-title">Angélique</p>
-        <button class="play-btn" id="play-3" type="button">
-          <span id="icon-3">▶</span><span id="label-3">Reproducir</span>
-        </button>
-        <div class="seek" id="seek-3" role="slider" tabindex="0" aria-label="Progreso de la pieza" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0:00">
-          <div class="seek-fill" id="fill-3"></div><div class="seek-knob" id="knob-3"></div>
-        </div>
-        <div class="seek-time"><span id="cur-3">0:00</span><span id="dur-3">--:--</span></div>
-        <audio id="audio-3" src="angelique.mp3" preload="metadata"></audio>
-      </div>
-
-      <div class="divider"></div>
-
-      <div class="track-card">
-        <img class="track-cover" src="sunlight-through-closed-eyes-cover.jpg" alt="Sunlight Through Closed Eyes">
-        <p class="track-title">Sunlight Through Closed Eyes</p>
-        <button class="play-btn" id="play-4" type="button">
-          <span id="icon-4">▶</span><span id="label-4">Reproducir</span>
-        </button>
-        <div class="seek" id="seek-4" role="slider" tabindex="0" aria-label="Progreso de la pieza" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0:00">
-          <div class="seek-fill" id="fill-4"></div><div class="seek-knob" id="knob-4"></div>
-        </div>
-        <div class="seek-time"><span id="cur-4">0:00</span><span id="dur-4">--:--</span></div>
-        <audio id="audio-4" src="sunlight-through-closed-eyes.mp3" preload="metadata"></audio>
-      </div>
-
-      <div class="divider"></div>
-
-      <div class="track-card">
-        <img class="track-cover" src="three-steps-ahead-cover.jpg" alt="Three Steps Ahead">
-        <p class="track-title">Three Steps Ahead</p>
-        <button class="play-btn" id="play-5" type="button">
-          <span id="icon-5">▶</span><span id="label-5">Reproducir</span>
-        </button>
-        <div class="seek" id="seek-5" role="slider" tabindex="0" aria-label="Progreso de la pieza" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0:00">
-          <div class="seek-fill" id="fill-5"></div><div class="seek-knob" id="knob-5"></div>
-        </div>
-        <div class="seek-time"><span id="cur-5">0:00</span><span id="dur-5">--:--</span></div>
-        <audio id="audio-5" src="three-steps-ahead.mp3" preload="metadata"></audio>
-      </div>
-
-      <div class="divider"></div>
-
-      <div class="track-card">
-        <img class="track-cover" src="between-two-worlds-cover.jpg" alt="Between Two Worlds">
-        <p class="track-title">Between Two Worlds</p>
-        <button class="play-btn" id="play-6" type="button">
-          <span id="icon-6">▶</span><span id="label-6">Reproducir</span>
-        </button>
-        <div class="seek" id="seek-6" role="slider" tabindex="0" aria-label="Progreso de la pieza" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0:00">
-          <div class="seek-fill" id="fill-6"></div><div class="seek-knob" id="knob-6"></div>
-        </div>
-        <div class="seek-time"><span id="cur-6">0:00</span><span id="dur-6">--:--</span></div>
-        <audio id="audio-6" src="between-two-worlds.mp3" preload="metadata"></audio>
-      </div>
-
-      <div class="divider"></div>
-
-      <div class="track-card">
-        <picture>
-          <source srcset="the-weight-of-silence-infierno-cover.webp" type="image/webp">
-          <img class="track-cover" src="the-weight-of-silence-infierno-cover.jpg" width="800" height="800" loading="lazy" alt="Portada de The Weight of Silence - Infierno: ondas doradas que se congelan en cristales sobre figuras quietas en una llanura violeta">
-        </picture>
-        <p class="track-title">The Weight of Silence - Infierno</p>
-        <p class="track-note">El infierno no siempre arde. A veces es solo esto: la Voz sigue hablando y nadie la escucha.</p>
-        <button class="play-btn" id="play-7" type="button">
-          <span id="icon-7">▶</span><span id="label-7">Reproducir</span>
-        </button>
-        <div class="seek" id="seek-7" role="slider" tabindex="0" aria-label="Progreso de la pieza" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0:00">
-          <div class="seek-fill" id="fill-7"></div><div class="seek-knob" id="knob-7"></div>
-        </div>
-        <div class="seek-time"><span id="cur-7">0:00</span><span id="dur-7">--:--</span></div>
-        <audio id="audio-7" src="the-weight-of-silence-infierno.mp3" preload="none"></audio>
-      </div>
-
+    <div class="narrow">
+      <p class="desc">Sea en el Infierno como en el Cielo cuenta también con un soundtrack original, una experiencia sonora paralela a la obra literaria, concebida para acompañar la lectura. No es música de fondo. Algunas piezas son instrumentales que narran acontecimientos o estados emocionales de los personajes. En otras, se incorpora letra tomada directamente del libro, y remiten a capítulos específicos.</p>
+      <p class="desc">La música describe personalidades de los personajes o momentos determinados de la trama. Las letras vienen del propio universo del libro. Algunas tienen letra hasta en tres idiomas, porque esta es una historia de vocación universal.</p>
+      <p class="intro">Este es el punto de entrada al soundtrack oficial de Sea en el Infierno como en el Cielo. Paulatinamente se irán integrando canciones relacionadas al libro. Escucha aquí las piezas ya disponibles.</p>
     </div>
+
+    <noscript><p>Esta página necesita JavaScript para reproducir las piezas.</p></noscript>
+
+    <div class="actions">
+      <button class="btn primary large" id="btn-all" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>
+        <span>Reproducir todo</span>
+      </button>
+      <div class="album-btns" id="album-btns" hidden></div>
+    </div>
+
+    <h2 class="sr-only">Piezas del soundtrack</h2>
+    <div id="lista"></div>
 
     <section class="cta" aria-label="Conoce la novela">
       <p class="cta-text">Cada pieza de este soundtrack nace de la novela. Descubre la historia completa.</p>
@@ -291,71 +271,323 @@
       </div>
     </section>
 
+    <section class="credits" aria-label="Créditos">
+      <p>Dirección creativa y narrativa: Fabiola Díaz</p>
+      <p>La producción musical está hecha con herramientas de inteligencia artificial.</p>
+    </section>
+
     <p class="footer-mark">Sea en el Infierno como en el Cielo · Fabiola Díaz</p>
     <a class="footer-home" href="/">← Volver al inicio</a>
-  </div>
-  <script>
-    (function(){
-      var ids = ['1','2','3','4','5','6','7'];
-      ids.forEach(function(n){
-        var btn = document.getElementById('play-'+n);
-        var audio = document.getElementById('audio-'+n);
-        var icon = document.getElementById('icon-'+n);
-        var label = document.getElementById('label-'+n);
-        if(!btn || !audio) return;
-        btn.addEventListener('click', function(){
-          ids.forEach(function(m){
-            if(m !== n){
-              var other = document.getElementById('audio-'+m);
-              if(other && !other.paused){
-                other.pause();
-                document.getElementById('icon-'+m).textContent = '▶';
-                document.getElementById('label-'+m).textContent = 'Reproducir';
-              }
-            }
-          });
-          if(audio.paused){ audio.play(); icon.textContent = '❚❚'; label.textContent = 'Pausar'; }
-          else { audio.pause(); icon.textContent = '▶'; label.textContent = 'Reproducir'; }
-        });
-        audio.addEventListener('ended', function(){ icon.textContent = '▶'; label.textContent = 'Reproducir'; });
-      });
-    })();
+  </main>
 
-    (function(){
-      function fmt(t){ if(!isFinite(t)) return '--:--'; var m=Math.floor(t/60), x=Math.floor(t%60); return m+':'+(x<10?'0':'')+x; }
-      ['1','2','3','4','5','6','7'].forEach(function(n){
-        var audio=document.getElementById('audio-'+n), bar=document.getElementById('seek-'+n);
-        var fill=document.getElementById('fill-'+n), knob=document.getElementById('knob-'+n);
-        var cur=document.getElementById('cur-'+n), dur=document.getElementById('dur-'+n);
-        if(!audio||!bar) return;
-        var dragging=false;
-        function paint(){
-          var d=audio.duration, p=(isFinite(d)&&d>0)?audio.currentTime/d*100:0;
-          fill.style.width=p+'%'; knob.style.left=p+'%';
-          cur.textContent=fmt(audio.currentTime);
-          bar.setAttribute('aria-valuenow',Math.round(p)); bar.setAttribute('aria-valuetext',fmt(audio.currentTime));
-        }
-        function seekTo(e){
-          var d=audio.duration; if(!isFinite(d)||d<=0) return;
-          var r=bar.getBoundingClientRect(), p=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));
-          audio.currentTime=p*d; paint();
-        }
-        audio.addEventListener('timeupdate',function(){ if(!dragging) paint(); });
-        audio.addEventListener('loadedmetadata',function(){ dur.textContent=fmt(audio.duration); paint(); });
-        audio.addEventListener('durationchange',function(){ dur.textContent=fmt(audio.duration); });
-        audio.addEventListener('ended',paint);
-        bar.addEventListener('pointerdown',function(e){ dragging=true; bar.classList.add('active'); try{bar.setPointerCapture(e.pointerId);}catch(_){} seekTo(e); });
-        bar.addEventListener('pointermove',function(e){ if(dragging) seekTo(e); });
-        function end(){ dragging=false; bar.classList.remove('active'); }
-        bar.addEventListener('pointerup',end); bar.addEventListener('pointercancel',end);
-        bar.addEventListener('keydown',function(e){
-          var d=audio.duration; if(!isFinite(d)) return;
-          if(e.key==='ArrowRight'||e.key==='ArrowUp'){ audio.currentTime=Math.min(d,audio.currentTime+5); paint(); e.preventDefault(); }
-          else if(e.key==='ArrowLeft'||e.key==='ArrowDown'){ audio.currentTime=Math.max(0,audio.currentTime-5); paint(); e.preventDefault(); }
-        });
-        if(audio.readyState>=1) dur.textContent=fmt(audio.duration);
+  <section class="player" aria-label="Reproductor del soundtrack">
+    <div class="player-in">
+      <p class="np"><span class="np-state" id="np-state">Lista para escuchar</span><span class="np-title" id="np-title"></span></p>
+      <div class="prog">
+        <span class="time" id="t-cur">0:00</span>
+        <input class="range" id="seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Progreso de la pieza" disabled>
+        <span class="time end" id="t-dur">--:--</span>
+      </div>
+      <div class="ctrls">
+        <div class="ctrl-group">
+        <button class="ctrl" id="btn-prev" type="button" aria-label="Pieza anterior">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg>
+        </button>
+        <button class="ctrl main" id="btn-play" type="button" aria-label="Reproducir">
+          <svg viewBox="0 0 24 24" aria-hidden="true" id="ico-play"><path d="M7 4.5v15l12-7.5z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true" id="ico-pause" hidden><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+        </button>
+        <button class="ctrl" id="btn-next" type="button" aria-label="Pieza siguiente">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5l10.5 7L4 19z"/></svg>
+        </button>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="cont" checked>
+          <span class="switch-ui" aria-hidden="true"></span>
+          <span>Reproducción continua</span>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <div class="sr-only" id="live" role="status" aria-live="polite" aria-atomic="true"></div>
+  <audio id="audio" preload="none"></audio>
+
+  <script>
+  /* =====================================================================
+     DATOS EDITABLES
+     Para agregar una pieza: sube su .mp3 y su portada (.jpg y .webp con el
+     mismo nombre) y agrega un objeto al arreglo. Para reordenar: mueve el
+     objeto. El número que se ve es la posición en la lista.
+     n: identificador fijo. alt: opcional (si falta, se usa "Portada de" + título).
+     spotify y apple: enlaces https de la pieza. Si están vacíos, el botón se oculta.
+     ===================================================================== */
+  var ALBUM = {
+    spotify: '',   /* enlace del álbum en Spotify */
+    apple: ''      /* enlace del álbum en Apple Music */
+  };
+
+  var CANCIONES = [
+    { n:1, titulo:'Sea en el Infierno como en el Cielo', archivo_mp3:'tema-principal.mp3', portada:'tema-principal-cover.jpg',
+      capitulo:'[PENDIENTE]', inspiracion:'[PENDIENTE]', spotify:'', apple:'' },
+    { n:2, titulo:'The Weight of Wonder - Malakh', archivo_mp3:'the-weight-of-wonder-malakh.mp3', portada:'the-weight-of-wonder-malakh-cover.jpg',
+      capitulo:'[PENDIENTE]', inspiracion:'[PENDIENTE]', spotify:'', apple:'' },
+    { n:3, titulo:'Angélique', archivo_mp3:'angelique.mp3', portada:'angelique-cover.jpg',
+      capitulo:'[PENDIENTE]', inspiracion:'[PENDIENTE]', spotify:'', apple:'' },
+    { n:4, titulo:'Sunlight Through Closed Eyes', archivo_mp3:'sunlight-through-closed-eyes.mp3', portada:'sunlight-through-closed-eyes-cover.jpg',
+      capitulo:'[PENDIENTE]', inspiracion:'[PENDIENTE]', spotify:'', apple:'' },
+    { n:5, titulo:'Three Steps Ahead', archivo_mp3:'three-steps-ahead.mp3', portada:'three-steps-ahead-cover.jpg',
+      capitulo:'[PENDIENTE]', inspiracion:'[PENDIENTE]', spotify:'', apple:'' },
+    { n:6, titulo:'Between Two Worlds', archivo_mp3:'between-two-worlds.mp3', portada:'between-two-worlds-cover.jpg',
+      capitulo:'[PENDIENTE]', inspiracion:'[PENDIENTE]', spotify:'', apple:'' },
+    { n:7, titulo:'The Weight of Silence - Infierno', archivo_mp3:'the-weight-of-silence-infierno.mp3', portada:'the-weight-of-silence-infierno-cover.jpg',
+      alt:'Portada de The Weight of Silence - Infierno: ondas doradas que se congelan en cristales sobre figuras quietas en una llanura violeta',
+      capitulo:'[PENDIENTE]', inspiracion:'El infierno no siempre arde. A veces es solo esto: la Voz sigue hablando y nadie la escucha.',
+      spotify:'', apple:'' }
+  ];
+  /* ===================== FIN DE LOS DATOS EDITABLES ===================== */
+
+  (function(){
+    'use strict';
+    var N = CANCIONES.length;
+    var audio = document.getElementById('audio');
+    var live = document.getElementById('live');
+    var lista = document.getElementById('lista');
+    var seek = document.getElementById('seek');
+    var tCur = document.getElementById('t-cur'), tDur = document.getElementById('t-dur');
+    var npTitle = document.getElementById('np-title'), npState = document.getElementById('np-state');
+    var btnPlay = document.getElementById('btn-play'), btnPrev = document.getElementById('btn-prev'), btnNext = document.getElementById('btn-next');
+    var icoPlay = document.getElementById('ico-play'), icoPause = document.getElementById('ico-pause');
+    var cont = document.getElementById('cont');
+    var mq = window.matchMedia('(min-width:760px)');
+    var idx = 0, srcIdx = -1, announced = -1;
+
+    function esc(t){ return (t === undefined || t === null || t === '') ? '' : String(t); }
+    function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text !== undefined) e.textContent = text; return e; }
+    function fmt(t){ if(!isFinite(t) || t < 0) return '--:--'; var m = Math.floor(t/60), s = Math.floor(t%60); return m + ':' + (s < 10 ? '0' : '') + s; }
+    function slug(c){ return String(c.archivo_mp3).replace(/\.[a-z0-9]+$/i,'').replace(/[^a-z0-9-]/gi,'-'); }
+    function isHttps(u){ return typeof u === 'string' && /^https:\/\//i.test(u); }
+    function say(msg){ live.textContent = ''; setTimeout(function(){ live.textContent = msg; }, 60); }
+    function isPlaying(){ return srcIdx === idx && !audio.paused && !audio.ended; }
+
+    /* ---------- botones de plataformas ---------- */
+    function extLink(url, label, aria, cls){
+      var a = el('a', 'btn ' + cls, label);
+      a.href = url; a.target = '_blank'; a.rel = 'noopener';
+      a.setAttribute('aria-label', aria + ' (se abre en una pestaña nueva)');
+      return a;
+    }
+    var albumBox = document.getElementById('album-btns');
+    if(isHttps(ALBUM.spotify)) albumBox.appendChild(extLink(ALBUM.spotify, 'Escuchar el álbum en Spotify', 'Escuchar el álbum en Spotify', 'secondary large'));
+    if(isHttps(ALBUM.apple)) albumBox.appendChild(extLink(ALBUM.apple, 'Escuchar el álbum en Apple Music', 'Escuchar el álbum en Apple Music', 'secondary large'));
+    if(albumBox.children.length) albumBox.hidden = false;
+
+    /* ---------- lista ---------- */
+    function cover(c, cls){
+      var pic = el('picture');
+      var src = el('source'); src.type = 'image/webp'; src.srcset = c.portada.replace(/\.jpe?g$/i, '.webp');
+      var img = el('img', cls); img.src = c.portada; img.width = 800; img.height = 800;
+      img.loading = 'lazy'; img.decoding = 'async';
+      img.alt = c.alt ? c.alt : 'Portada de ' + c.titulo;
+      pic.appendChild(src); pic.appendChild(img);
+      return pic;
+    }
+    function textOrPending(parent, v){
+      if(esc(v)) parent.textContent = v; else { var s = el('span', 'pending', '[PENDIENTE]'); parent.appendChild(s); }
+    }
+    function playBtn(i, cls){
+      var b = el('button', 'btn ' + cls); b.type = 'button'; b.setAttribute('data-play', i);
+      b.appendChild(el('span', 'pb-text', 'Escuchar aquí'));
+      return b;
+    }
+    function streamButtons(c, cls, parent){
+      if(isHttps(c.spotify)) parent.appendChild(extLink(c.spotify, 'Spotify', 'Spotify: ' + c.titulo, 'secondary ' + cls));
+      if(isHttps(c.apple)) parent.appendChild(extLink(c.apple, 'Apple Music', 'Apple Music: ' + c.titulo, 'secondary ' + cls));
+    }
+    function renderTable(){
+      var t = el('table', 'songs-table');
+      t.appendChild(el('caption', 'sr-only', 'Piezas del soundtrack con su inspiración'));
+      var cg = el('colgroup');
+      ['col-cover','col-num','col-title','','','col-act'].forEach(function(c){ cg.appendChild(el('col', c)); });
+      t.appendChild(cg);
+      var th = el('thead'), hr = el('tr');
+      [['Portada', true], ['N.º'], ['Título'], ['Capítulo o momento del libro'], ['Qué la inspiró'], ['Escuchar']].forEach(function(h){
+        var c = el('th', '', h[0]); c.scope = 'col';
+        if(h[1]){ c.textContent = ''; c.appendChild(el('span', 'sr-only', 'Portada')); }
+        hr.appendChild(c);
       });
-    })();
+      th.appendChild(hr); t.appendChild(th);
+      var tb = el('tbody');
+      CANCIONES.forEach(function(c, i){
+        var r = el('tr'); r.id = slug(c); r.setAttribute('data-i', i);
+        var td = el('td'); td.appendChild(cover(c, 't-cover')); r.appendChild(td);
+        td = el('td', 't-num', String(i + 1)); r.appendChild(td);
+        var h = el('th', 't-title', c.titulo); h.scope = 'row'; r.appendChild(h);
+        td = el('td', 't-text'); textOrPending(td, c.capitulo); r.appendChild(td);
+        td = el('td', 't-text'); textOrPending(td, c.inspiracion); r.appendChild(td);
+        td = el('td'); var act = el('div', 't-act');
+        act.appendChild(playBtn(i, 'primary small')); streamButtons(c, 'small', act);
+        td.appendChild(act); r.appendChild(td);
+        tb.appendChild(r);
+      });
+      t.appendChild(tb);
+      lista.appendChild(t);
+    }
+    function renderCards(){
+      var ol = el('ol', 'cards');
+      CANCIONES.forEach(function(c, i){
+        var li = el('li', 'card'); li.id = slug(c); li.setAttribute('data-i', i);
+        li.appendChild(cover(c, 'c-cover'));
+        li.appendChild(el('p', 'c-num', 'Pieza ' + (i + 1)));
+        li.appendChild(el('h3', 'c-title', c.titulo));
+        var dl = el('dl', 'c-dl');
+        dl.appendChild(el('dt', '', 'Capítulo o momento del libro'));
+        var dd = el('dd'); textOrPending(dd, c.capitulo); dl.appendChild(dd);
+        dl.appendChild(el('dt', '', 'Qué la inspiró'));
+        dd = el('dd'); textOrPending(dd, c.inspiracion); dl.appendChild(dd);
+        li.appendChild(dl);
+        var act = el('div', 'c-act');
+        act.appendChild(playBtn(i, 'primary')); streamButtons(c, '', act);
+        li.appendChild(act);
+        ol.appendChild(li);
+      });
+      lista.appendChild(ol);
+    }
+    function render(){
+      lista.textContent = '';
+      if(mq.matches) renderTable(); else renderCards();
+      updateUI();
+    }
+
+    /* ---------- estado visible ---------- */
+    function updateUI(){
+      var playing = isPlaying(), c = CANCIONES[idx];
+      npTitle.textContent = c.titulo;
+      npState.textContent = playing ? 'Suena ahora' : (srcIdx === idx && audio.currentTime > 0 && !audio.ended ? 'En pausa' : 'Lista para escuchar');
+      btnPlay.setAttribute('aria-label', playing ? 'Pausar' : 'Reproducir');
+      icoPlay.toggleAttribute('hidden', playing); icoPause.toggleAttribute('hidden', !playing);
+      btnPrev.disabled = false; btnNext.disabled = (idx >= N - 1);
+      var items = lista.querySelectorAll('[data-i]');
+      for(var k = 0; k < items.length; k++){
+        var it = items[k], i = +it.getAttribute('data-i'), cur = (i === idx && srcIdx === idx);
+        it.classList.toggle('is-current', cur);
+        if(cur) it.setAttribute('aria-current', 'true'); else it.removeAttribute('aria-current');
+        var b = it.querySelector('[data-play]'), tx = b.querySelector('.pb-text'), pl = (i === idx && playing);
+        tx.textContent = pl ? 'Pausar' : 'Escuchar aquí';
+        b.setAttribute('aria-label', (pl ? 'Pausar' : 'Escuchar aquí') + ': ' + CANCIONES[i].titulo);
+      }
+      paintProgress();
+    }
+    function paintProgress(){
+      var ok = (srcIdx === idx), d = ok ? audio.duration : NaN, t = ok ? audio.currentTime : 0;
+      var has = ok && isFinite(d) && d > 0;
+      seek.disabled = !has;
+      var p = has ? t / d * 100 : 0;
+      seek.value = has ? Math.round(t / d * 1000) : 0;
+      seek.style.setProperty('--p', p + '%');
+      tCur.textContent = fmt(t); tDur.textContent = has ? fmt(d) : '--:--';
+      seek.setAttribute('aria-valuetext', has ? fmt(t) + ' de ' + fmt(d) : '0:00');
+    }
+
+    /* ---------- control ---------- */
+    function setSrc(i){ if(srcIdx !== i){ audio.src = CANCIONES[i].archivo_mp3; srcIdx = i; } }
+    function setMeta(){
+      if(!('mediaSession' in navigator)) return;
+      var c = CANCIONES[idx];
+      try{
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: c.titulo, artist: 'Fabiola Díaz', album: 'Sea en el Infierno como en el Cielo - Original Book Soundtrack',
+          artwork: [{ src: c.portada, type: 'image/jpeg' }]
+        });
+      }catch(e){}
+    }
+    function playIndex(i){
+      if(i < 0 || i >= N) return;
+      idx = i; setSrc(i); setMeta(); updateUI();
+      var p = audio.play();
+      if(p && p.catch) p.catch(function(){ updateUI(); say('No se pudo reproducir la pieza. Intenta de nuevo.'); });
+    }
+    function cue(i){
+      /* cambia de pieza sin reproducir */
+      if(!audio.paused) audio.pause();
+      idx = i; srcIdx = -1; audio.removeAttribute('src'); audio.load(); setMeta(); updateUI();
+    }
+    function toggle(){
+      if(srcIdx !== idx){ playIndex(idx); return; }
+      if(audio.paused || audio.ended) { var p = audio.play(); if(p && p.catch) p.catch(function(){}); }
+      else audio.pause();
+    }
+    function go(i, fromSystem){
+      if(i < 0 || i >= N) return;
+      if(fromSystem || !audio.paused) playIndex(i); else cue(i);
+    }
+    function prev(fromSystem){
+      if(srcIdx === idx && audio.currentTime > 3){ audio.currentTime = 0; paintProgress(); return; }
+      if(idx > 0) go(idx - 1, fromSystem); else if(srcIdx === idx){ audio.currentTime = 0; paintProgress(); }
+    }
+    function next(fromSystem){ if(idx < N - 1) go(idx + 1, fromSystem); }
+
+    lista.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('[data-play]') : null;
+      if(!b) return;
+      var i = +b.getAttribute('data-play');
+      if(i === idx && srcIdx === idx) toggle(); else playIndex(i);
+    });
+    document.getElementById('btn-all').addEventListener('click', function(){ cont.checked = true; if(srcIdx === 0){ audio.currentTime = 0; } playIndex(0); });
+    btnPlay.addEventListener('click', toggle);
+    btnPrev.addEventListener('click', function(){ prev(false); });
+    btnNext.addEventListener('click', function(){ next(false); });
+    seek.addEventListener('input', function(){
+      if(srcIdx === idx && isFinite(audio.duration)){ audio.currentTime = seek.value / 1000 * audio.duration; paintProgress(); }
+    });
+
+    audio.addEventListener('play', function(){
+      if('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
+      if(announced !== idx){ announced = idx; say('Reproduciendo: ' + CANCIONES[idx].titulo + '. Pieza ' + (idx + 1) + ' de ' + N + '.'); }
+      updateUI();
+    });
+    audio.addEventListener('pause', function(){
+      if('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
+      updateUI();
+    });
+    audio.addEventListener('ended', function(){
+      if(cont.checked && idx < N - 1){ playIndex(idx + 1); }
+      else {
+        if(cont.checked){ say('Fin del soundtrack. Pulsa Reproducir todo para volver a empezar.'); }
+        else { say('Fin de la pieza.'); }
+        announced = -1; updateUI();
+      }
+    });
+    audio.addEventListener('error', function(){ if(srcIdx === idx){ say('No se pudo cargar la pieza.'); updateUI(); } });
+    audio.addEventListener('loadedmetadata', paintProgress);
+    audio.addEventListener('durationchange', paintProgress);
+    audio.addEventListener('timeupdate', function(){
+      paintProgress();
+      if('mediaSession' in navigator && navigator.mediaSession.setPositionState && isFinite(audio.duration) && audio.duration > 0){
+        try{ navigator.mediaSession.setPositionState({ duration: audio.duration, playbackRate: audio.playbackRate || 1, position: Math.min(audio.currentTime, audio.duration) }); }catch(e){}
+      }
+    });
+
+    if('mediaSession' in navigator){
+      var ms = navigator.mediaSession;
+      var h = function(name, fn){ try{ ms.setActionHandler(name, fn); }catch(e){} };
+      h('play', function(){ if(srcIdx !== idx) playIndex(idx); else { var p = audio.play(); if(p && p.catch) p.catch(function(){}); } });
+      h('pause', function(){ audio.pause(); });
+      h('previoustrack', function(){ prev(true); });
+      h('nexttrack', function(){ next(true); });
+      h('seekbackward', function(d){ audio.currentTime = Math.max(0, audio.currentTime - ((d && d.seekOffset) || 10)); });
+      h('seekforward', function(d){ audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + ((d && d.seekOffset) || 10)); });
+      h('seekto', function(d){ if(d && typeof d.seekTime === 'number'){ audio.currentTime = d.seekTime; paintProgress(); } });
+    }
+
+    if(mq.addEventListener) mq.addEventListener('change', render); else if(mq.addListener) mq.addListener(render);
+    setMeta();
+    render();
+    if(location.hash){
+      var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if(target && target.scrollIntoView) target.scrollIntoView();
+    }
+  })();
   </script>
 </body>
 </html>
