@@ -262,6 +262,25 @@
         <audio id="audio-6" src="between-two-worlds.mp3" preload="metadata"></audio>
       </div>
 
+      <div class="divider"></div>
+
+      <div class="track-card">
+        <picture>
+          <source srcset="the-weight-of-silence-infierno-cover.webp" type="image/webp">
+          <img class="track-cover" src="the-weight-of-silence-infierno-cover.jpg" width="800" height="800" loading="lazy" alt="Portada de The Weight of Silence - Infierno: ondas doradas que se congelan en cristales sobre figuras quietas en una llanura violeta">
+        </picture>
+        <p class="track-title">The Weight of Silence - Infierno</p>
+        <p class="track-note">El infierno no siempre arde. A veces es solo esto: la Voz sigue hablando y nadie la escucha.</p>
+        <button class="play-btn" id="play-7" type="button">
+          <span id="icon-7">▶</span><span id="label-7">Reproducir</span>
+        </button>
+        <div class="seek" id="seek-7" role="slider" tabindex="0" aria-label="Progreso de la pieza" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0:00">
+          <div class="seek-fill" id="fill-7"></div><div class="seek-knob" id="knob-7"></div>
+        </div>
+        <div class="seek-time"><span id="cur-7">0:00</span><span id="dur-7">--:--</span></div>
+        <audio id="audio-7" src="the-weight-of-silence-infierno.mp3" preload="none"></audio>
+      </div>
+
     </div>
 
     <section class="cta" aria-label="Conoce la novela">
@@ -277,7 +296,7 @@
   </div>
   <script>
     (function(){
-      var ids = ['1','2','3','4','5','6'];
+      var ids = ['1','2','3','4','5','6','7'];
       ids.forEach(function(n){
         var btn = document.getElementById('play-'+n);
         var audio = document.getElementById('audio-'+n);
@@ -304,7 +323,7 @@
 
     (function(){
       function fmt(t){ if(!isFinite(t)) return '--:--'; var m=Math.floor(t/60), x=Math.floor(t%60); return m+':'+(x<10?'0':'')+x; }
-      ['1','2','3','4','5','6'].forEach(function(n){
+      ['1','2','3','4','5','6','7'].forEach(function(n){
         var audio=document.getElementById('audio-'+n), bar=document.getElementById('seek-'+n);
         var fill=document.getElementById('fill-'+n), knob=document.getElementById('knob-'+n);
         var cur=document.getElementById('cur-'+n), dur=document.getElementById('dur-'+n);
