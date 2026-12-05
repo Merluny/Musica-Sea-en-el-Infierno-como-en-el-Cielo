@@ -14,7 +14,7 @@
   :root{
     --bg:#0d0817; --ink:#efe9f7; --ink-dim:#b3a7ca;
     --gold:#caa46c; --lavender:#a58fd0; --rule:rgba(255,255,255,.12);
-    --bar-h:150px;
+    --bar-h:190px;
   }
   *{box-sizing:border-box;}
   [hidden]{ display:none !important; }
@@ -302,7 +302,7 @@
         </button>
         </div>
         <label class="switch">
-          <input type="checkbox" id="cont" checked>
+          <input type="checkbox" id="cont" checked autocomplete="off">
           <span class="switch-ui" aria-hidden="true"></span>
           <span>Reproducción continua</span>
         </label>
@@ -321,6 +321,8 @@
      objeto. El número que se ve es la posición en la lista.
      n: identificador fijo. alt: opcional (si falta, se usa "Portada de" + título).
      spotify y apple: enlaces https de la pieza. Si están vacíos, el botón se oculta.
+     capitulo e inspiracion: si están vacíos o dicen [PENDIENTE], no se muestran.
+     Si ninguna pieza tiene capítulo (o inspiración), la columna completa se oculta.
      ===================================================================== */
   var ALBUM = {
     spotify: '',   /* enlace del álbum en Spotify */
@@ -392,9 +394,12 @@
       pic.appendChild(src); pic.appendChild(img);
       return pic;
     }
-    function textOrPending(parent, v){
-      if(esc(v)) parent.textContent = v; else { var s = el('span', 'pending', '[PENDIENTE]'); parent.appendChild(s); }
+    /* Un dato cuenta como vacío si no tiene texto o dice [PENDIENTE]: no se muestra. */
+    function has(v){
+      var t = esc(v).replace(/^\s+|\s+$/g, '');
+      return t !== '' && !/^\[?\s*pendiente\s*\]?$/i.test(t);
     }
+    function anyHas(campo){ for(var k = 0; k < N; k++){ if(has(CANCIONES[k][campo])) return true; } return false; }
     function playBtn(i, cls){
       var b = el('button', 'btn ' + cls); b.type = 'button'; b.setAttribute('data-play', i);
       b.appendChild(el('span', 'pb-text', 'Escuchar aquí'));
@@ -405,13 +410,22 @@
       if(isHttps(c.apple)) parent.appendChild(extLink(c.apple, 'Apple Music', 'Apple Music: ' + c.titulo, 'secondary ' + cls));
     }
     function renderTable(){
+      var showCap = anyHas('capitulo'), showIns = anyHas('inspiracion');
       var t = el('table', 'songs-table');
-      t.appendChild(el('caption', 'sr-only', 'Piezas del soundtrack con su inspiración'));
+      t.appendChild(el('caption', 'sr-only', 'Piezas del soundtrack' + (showIns ? ' con su inspiración' : '')));
+      var cols = [['col-cover'], ['col-num'], ['col-title']];
+      if(showCap) cols.push(['']);
+      if(showIns) cols.push(['']);
+      cols.push(['col-act']);
       var cg = el('colgroup');
-      ['col-cover','col-num','col-title','','','col-act'].forEach(function(c){ cg.appendChild(el('col', c)); });
+      cols.forEach(function(c){ cg.appendChild(el('col', c[0])); });
       t.appendChild(cg);
+      var heads = [['Portada', true], ['N.º'], ['Título']];
+      if(showCap) heads.push(['Capítulo o momento del libro']);
+      if(showIns) heads.push(['Qué la inspiró']);
+      heads.push(['Escuchar']);
       var th = el('thead'), hr = el('tr');
-      [['Portada', true], ['N.º'], ['Título'], ['Capítulo o momento del libro'], ['Qué la inspiró'], ['Escuchar']].forEach(function(h){
+      heads.forEach(function(h){
         var c = el('th', '', h[0]); c.scope = 'col';
         if(h[1]){ c.textContent = ''; c.appendChild(el('span', 'sr-only', 'Portada')); }
         hr.appendChild(c);
@@ -423,8 +437,8 @@
         var td = el('td'); td.appendChild(cover(c, 't-cover')); r.appendChild(td);
         td = el('td', 't-num', String(i + 1)); r.appendChild(td);
         var h = el('th', 't-title', c.titulo); h.scope = 'row'; r.appendChild(h);
-        td = el('td', 't-text'); textOrPending(td, c.capitulo); r.appendChild(td);
-        td = el('td', 't-text'); textOrPending(td, c.inspiracion); r.appendChild(td);
+        if(showCap){ td = el('td', 't-text', has(c.capitulo) ? c.capitulo : undefined); r.appendChild(td); }
+        if(showIns){ td = el('td', 't-text', has(c.inspiracion) ? c.inspiracion : undefined); r.appendChild(td); }
         td = el('td'); var act = el('div', 't-act');
         act.appendChild(playBtn(i, 'primary small')); streamButtons(c, 'small', act);
         td.appendChild(act); r.appendChild(td);
@@ -440,12 +454,18 @@
         li.appendChild(cover(c, 'c-cover'));
         li.appendChild(el('p', 'c-num', 'Pieza ' + (i + 1)));
         li.appendChild(el('h3', 'c-title', c.titulo));
-        var dl = el('dl', 'c-dl');
-        dl.appendChild(el('dt', '', 'Capítulo o momento del libro'));
-        var dd = el('dd'); textOrPending(dd, c.capitulo); dl.appendChild(dd);
-        dl.appendChild(el('dt', '', 'Qué la inspiró'));
-        dd = el('dd'); textOrPending(dd, c.inspiracion); dl.appendChild(dd);
-        li.appendChild(dl);
+        if(has(c.capitulo) || has(c.inspiracion)){
+          var dl = el('dl', 'c-dl');
+          if(has(c.capitulo)){
+            dl.appendChild(el('dt', '', 'Capítulo o momento del libro'));
+            dl.appendChild(el('dd', '', c.capitulo));
+          }
+          if(has(c.inspiracion)){
+            dl.appendChild(el('dt', '', 'Qué la inspiró'));
+            dl.appendChild(el('dd', '', c.inspiracion));
+          }
+          li.appendChild(dl);
+        }
         var act = el('div', 'c-act');
         act.appendChild(playBtn(i, 'primary')); streamButtons(c, '', act);
         li.appendChild(act);
@@ -579,6 +599,22 @@
       h('seekforward', function(d){ audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + ((d && d.seekOffset) || 10)); });
       h('seekto', function(d){ if(d && typeof d.seekTime === 'number'){ audio.currentTime = d.seekTime; paintProgress(); } });
     }
+
+    /* Reproducción continua: siempre encendida al cargar (aunque el navegador recuerde otro estado). */
+    cont.checked = true;
+    window.addEventListener('pageshow', function(e){ if(e.persisted) cont.checked = true; });
+
+    /* Espacio inferior: el contenido deja libre la altura real de la barra fija. */
+    var bar = document.querySelector('.player');
+    function fitBar(){ document.documentElement.style.setProperty('--bar-h', Math.ceil(bar.getBoundingClientRect().height) + 'px'); }
+    fitBar();
+    if(window.ResizeObserver){
+      var ro = new ResizeObserver(fitBar);
+      try{ ro.observe(bar, { box: 'border-box' }); }catch(e){ ro.observe(bar); }
+      ro.observe(bar.firstElementChild);
+    }
+    window.addEventListener('orientationchange', function(){ setTimeout(fitBar, 250); });
+    window.addEventListener('resize', fitBar);
 
     if(mq.addEventListener) mq.addEventListener('change', render); else if(mq.addListener) mq.addListener(render);
     setMeta();
