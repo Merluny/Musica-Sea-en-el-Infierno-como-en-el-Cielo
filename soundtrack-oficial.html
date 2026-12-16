@@ -166,10 +166,7 @@
   .t-tipo, .c-tipo{ display:block; font-family:'Cinzel',serif; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--lavender); font-weight:400; line-height:1.5; }
   .t-tipo{ margin-top:6px; }
   .c-tipo{ margin:-8px 0 16px; }
-  .cover-ph{ display:flex; align-items:center; justify-content:center; background:radial-gradient(circle at 50% 40%, rgba(165,143,208,.28), rgba(13,8,23,.95) 70%); border:1px solid rgba(202,164,108,.35); color:var(--gold); font-family:'Cinzel',serif; }
-  .cover-ph svg{ width:34%; height:34%; fill:none; stroke:currentColor; stroke-width:1.2; opacity:.8; }
-  .t-cover.cover-ph{ width:88px; height:88px; }
-  .c-cover.cover-ph{ width:min(260px,70vw); aspect-ratio:1; }
+  .is-soon-cover{ opacity:.4; filter:saturate(.7) drop-shadow(0 8px 18px rgba(0,0,0,.5)); }
   .soon{ display:flex; align-items:center; justify-content:center; min-height:44px; padding:0 14px; border:1px dashed rgba(202,164,108,.5); border-radius:999px; color:var(--gold); font-family:'Cinzel',serif; font-size:11px; letter-spacing:.14em; text-transform:uppercase; text-align:center; }
 
   /* Reproductor fijo */
@@ -328,17 +325,21 @@
      mismo nombre) y agrega un objeto al arreglo. Para reordenar: mueve el
      objeto. El número que se ve es la posición en la lista.
      n: identificador fijo. alt: opcional (si falta, se usa "Portada de" + título).
-     tipo: etiqueta bajo el título (ej. Instrumental). Si archivo_mp3 está vacío, la pieza
-     se muestra como "Próximamente" (sin audio) y el reproductor la salta. Al subir el
-     .mp3 y la portada (.jpg y .webp), llena archivo_mp3 y portada y se activa sola.
+     tipo: etiqueta bajo el título (ej. Instrumental).
+     disponible: fecha de liberación 'AAAA-MM-DD' (00:00 hora de Ciudad de México). Antes de esa
+     fecha la pieza se ve atenuada, sin audio, con "Disponible el ...", y el reproductor la salta.
+     Se activa sola al llegar la fecha. Si falta, está disponible desde ya.
+     portada vacía: usa la portada provisional del álbum.
      spotify y apple: enlaces https de la pieza. Si están vacíos, el botón se oculta.
      capitulo e inspiracion: si están vacíos o dicen [PENDIENTE], no se muestran.
      Si ninguna pieza tiene capítulo (o inspiración), la columna completa se oculta.
      ===================================================================== */
   var ALBUM = {
     spotify: '',   /* enlace del álbum en Spotify */
-    apple: ''      /* enlace del álbum en Apple Music */
+    apple: '',     /* enlace del álbum en Apple Music */
+    portada: 'soundtrack-cover.jpg'   /* portada provisional (con .webp del mismo nombre) */
   };
+  var ZONA = 'America/Mexico_City';   /* las fechas de liberación son a las 00:00 de Ciudad de México (UTC-6, sin horario de verano) */
 
   var CANCIONES = [
     { n:1, titulo:'Sea en el Infierno como en el Cielo', tipo:'Instrumental', archivo_mp3:'tema-principal.mp3', portada:'tema-principal-cover.jpg',
@@ -350,7 +351,7 @@
     { n:3, titulo:'Angélique', tipo:'Instrumental', archivo_mp3:'angelique.mp3', portada:'angelique-cover.jpg',
       capitulo:'[PENDIENTE]', inspiracion:'El retrato musical de Angélique y de la personalidad que la distingue.',
       spotify:'', apple:'' },
-    { n:4, titulo:'Golden Cage', tipo:'Instrumental', archivo_mp3:'', portada:'',
+    { n:4, titulo:'Golden Cage', tipo:'Instrumental', archivo_mp3:'golden-cage.mp3', portada:'', disponible:'2026-12-16',
       capitulo:'[PENDIENTE]', inspiracion:'Amor y desamor. El enamoramiento y el quiebre de una relación que nunca encontró piso firme. Una jaula que brilla, pero sigue siendo jaula.',
       spotify:'', apple:'' },
     { n:5, titulo:'Three Steps Ahead', tipo:'Instrumental con voces', archivo_mp3:'three-steps-ahead.mp3', portada:'three-steps-ahead-cover.jpg',
@@ -366,25 +367,25 @@
     { n:8, titulo:'Between Two Worlds', tipo:'Instrumental', archivo_mp3:'between-two-worlds.mp3', portada:'between-two-worlds-cover.jpg',
       capitulo:'[PENDIENTE]', inspiracion:'El tránsito del personaje principal entre dos territorios, la razón y la percepción espiritual.',
       spotify:'', apple:'' },
-    { n:9, titulo:'Midnight Pulse', tipo:'Instrumental', archivo_mp3:'', portada:'',
+    { n:9, titulo:'Midnight Pulse', tipo:'Instrumental', archivo_mp3:'midnight-pulse.mp3', portada:'', disponible:'2026-12-23',
       capitulo:'[PENDIENTE]', inspiracion:'La tensión entre dos fuerzas opuestas. Quien manipula y lastima frente a quien protege.',
       spotify:'', apple:'' },
-    { n:10, titulo:'The Voice Guidance', tipo:'Instrumental con voces', archivo_mp3:'', portada:'',
+    { n:10, titulo:'The Voice Guidance', tipo:'Instrumental con voces', archivo_mp3:'the-voice-guidance.mp3', portada:'', disponible:'2026-12-23',
       capitulo:'[PENDIENTE]', inspiracion:'Los momentos en que la Voz conduce, reta e inspira.',
       spotify:'', apple:'' },
-    { n:11, titulo:'La Misma Llama', tipo:'Con letra · Inglés, español y francés', archivo_mp3:'', portada:'',
+    { n:11, titulo:'La Misma Llama', tipo:'Con letra · Inglés, español y francés', archivo_mp3:'la-misma-llama.mp3', portada:'la-misma-llama-cover.jpg', disponible:'2026-12-30',
       capitulo:'[PENDIENTE]', inspiracion:'La primera canción con letra, nacida de los textos del libro. Una visión de amor incondicional que cruza tres idiomas.',
       spotify:'', apple:'' },
-    { n:12, titulo:'L\'écho de ta Voix', tipo:'Con letra · Francés · Gospel', archivo_mp3:'', portada:'',
+    { n:12, titulo:'L\'écho de ta Voix', tipo:'Con letra · Francés · Gospel', archivo_mp3:'lecho-de-ta-voix.mp3', portada:'', disponible:'2027-01-20',
       capitulo:'[PENDIENTE]', inspiracion:'Un gospel en francés con letra inspirada en la novela. La confesión de redención de quien se rinde ante la grandeza y la sabiduría de la Voz. Cierra con un coro doble que se eleva hacia la luz.',
       spotify:'', apple:'' },
-    { n:13, titulo:'Die of Love', tipo:'Con letra · Inglés, español y francés', archivo_mp3:'', portada:'',
+    { n:13, titulo:'Die of Love', tipo:'Con letra · Inglés, español y francés', archivo_mp3:'die-of-love.mp3', portada:'', disponible:'2027-01-06',
       capitulo:'[PENDIENTE]', inspiracion:'La canción de la contraparte de la historia. El amor verdadero que, poco a poco, carcome su propia maldad.',
       spotify:'', apple:'' },
-    { n:14, titulo:'The Story\'s Evolution', tipo:'Instrumental con voces', archivo_mp3:'', portada:'',
+    { n:14, titulo:'The Story\'s Evolution', tipo:'Instrumental con voces', archivo_mp3:'the-storys-evolution.mp3', portada:'', disponible:'2027-01-13',
       capitulo:'[PENDIENTE]', inspiracion:'Un recorrido en bloques por las distintas etapas del libro, de principio a fin.',
       spotify:'', apple:'' },
-    { n:15, titulo:'Door to Paradise', tipo:'Instrumental con voces', archivo_mp3:'', portada:'',
+    { n:15, titulo:'Door to Paradise', tipo:'Instrumental con voces', archivo_mp3:'door-to-paradise.mp3', portada:'', disponible:'2027-01-13',
       capitulo:'[PENDIENTE]', inspiracion:'La puerta al paraíso que se abre a través de los sueños. Un símbolo de meditación profunda.',
       spotify:'', apple:'' }
   ];
@@ -403,7 +404,15 @@
     var icoPlay = document.getElementById('ico-play'), icoPause = document.getElementById('ico-pause');
     var cont = document.getElementById('cont');
     var mq = window.matchMedia('(min-width:760px)');
-    function hasAudio(c){ return typeof c.archivo_mp3 === 'string' && c.archivo_mp3 !== ''; }
+    var MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+    /* 00:00 de Ciudad de México = 06:00 UTC (México ya no usa horario de verano). No depende de la zona del visitante. */
+    function releaseMs(c){
+      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(c.disponible || '');
+      return m ? Date.UTC(+m[1], +m[2] - 1, +m[3], 6, 0, 0) : 0;
+    }
+    function fechaTxt(c){ var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(c.disponible || ''); return m ? (+m[3]) + ' de ' + MESES[+m[2] - 1] : ''; }
+    function hasFile(c){ return typeof c.archivo_mp3 === 'string' && c.archivo_mp3 !== ''; }
+    function hasAudio(c){ return hasFile(c) && Date.now() >= releaseMs(c); }
     function nextAudio(from){ for(var k = from + 1; k < N; k++){ if(hasAudio(CANCIONES[k])) return k; } return -1; }
     function prevAudio(from){ for(var k = from - 1; k >= 0; k--){ if(hasAudio(CANCIONES[k])) return k; } return -1; }
     var idx = Math.max(0, nextAudio(-1)), srcIdx = -1, announced = -1;
@@ -411,7 +420,7 @@
     function esc(t){ return (t === undefined || t === null || t === '') ? '' : String(t); }
     function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text !== undefined) e.textContent = text; return e; }
     function fmt(t){ if(!isFinite(t) || t < 0) return '--:--'; var m = Math.floor(t/60), s = Math.floor(t%60); return m + ':' + (s < 10 ? '0' : '') + s; }
-    function slug(c){ var b = hasAudio(c) ? String(c.archivo_mp3).replace(/\.[a-z0-9]+$/i,'') : String(c.titulo).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); return b.replace(/[^a-z0-9]+/gi,'-').replace(/^-+|-+$/g,'').toLowerCase(); }
+    function slug(c){ var b = hasFile(c) ? String(c.archivo_mp3).replace(/\.[a-z0-9]+$/i,'') : String(c.titulo).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); return b.replace(/[^a-z0-9]+/gi,'-').replace(/^-+|-+$/g,'').toLowerCase(); }
     function isHttps(u){ return typeof u === 'string' && /^https:\/\//i.test(u); }
     function say(msg){ live.textContent = ''; setTimeout(function(){ live.textContent = msg; }, 60); }
     function isPlaying(){ return srcIdx === idx && !audio.paused && !audio.ended; }
@@ -430,16 +439,12 @@
 
     /* ---------- lista ---------- */
     function cover(c, cls){
-      if(!c.portada){
-        var ph = el('div', cls + ' cover-ph'); ph.setAttribute('aria-hidden', 'true');
-        ph.innerHTML = '<svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2.5"/><circle cx="17" cy="16" r="2.5"/></svg>';
-        return ph;
-      }
+      var prov = !c.portada, jpg = prov ? ALBUM.portada : c.portada;
       var pic = el('picture');
-      var src = el('source'); src.type = 'image/webp'; src.srcset = c.portada.replace(/\.jpe?g$/i, '.webp');
-      var img = el('img', cls); img.src = c.portada; img.width = 800; img.height = 800;
+      var src = el('source'); src.type = 'image/webp'; src.srcset = jpg.replace(/\.jpe?g$/i, '.webp');
+      var img = el('img', cls + (hasAudio(c) ? '' : ' is-soon-cover')); img.src = jpg; img.width = 800; img.height = 800;
       img.loading = 'lazy'; img.decoding = 'async';
-      img.alt = c.alt ? c.alt : 'Portada de ' + c.titulo;
+      img.alt = c.alt ? c.alt : (prov ? 'Portada provisional del soundtrack, mientras se libera ' + c.titulo : 'Portada de ' + c.titulo);
       pic.appendChild(src); pic.appendChild(img);
       return pic;
     }
@@ -450,7 +455,7 @@
     }
     function anyHas(campo){ for(var k = 0; k < N; k++){ if(has(CANCIONES[k][campo])) return true; } return false; }
     function playBtn(i, cls){
-      if(!hasAudio(CANCIONES[i])) return el('p', 'soon', 'Próximamente');
+      if(!hasAudio(CANCIONES[i])) return el('p', 'soon', CANCIONES[i].disponible ? 'Disponible el ' + fechaTxt(CANCIONES[i]) : 'Próximamente');
       var b = el('button', 'btn ' + cls); b.type = 'button'; b.setAttribute('data-play', i);
       b.appendChild(el('span', 'pb-text', 'Escuchar aquí'));
       return b;
@@ -671,6 +676,20 @@
     }
     window.addEventListener('orientationchange', function(){ setTimeout(fitBar, 250); });
     window.addEventListener('resize', fitBar);
+
+    /* Activación automática: al llegar la fecha la pieza pasa a disponible sin recargar. */
+    function liveSet(){ return CANCIONES.map(function(c){ return hasAudio(c) ? '1' : '0'; }).join(''); }
+    var lastSet = liveSet();
+    function checkRelease(){
+      var now = liveSet();
+      if(now === lastSet) return;
+      var nuevas = [];
+      for(var k = 0; k < N; k++){ if(now.charAt(k) === '1' && lastSet.charAt(k) === '0') nuevas.push(CANCIONES[k].titulo); }
+      lastSet = now; render();
+      if(nuevas.length) say('Nueva pieza disponible: ' + nuevas.join(', ') + '.');
+    }
+    setInterval(checkRelease, 30000);
+    document.addEventListener('visibilitychange', function(){ if(!document.hidden) checkRelease(); });
 
     if(mq.addEventListener) mq.addEventListener('change', render); else if(mq.addListener) mq.addListener(render);
     setMeta();
