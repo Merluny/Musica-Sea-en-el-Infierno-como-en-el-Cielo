@@ -163,6 +163,14 @@
   .c-act{ display:flex; flex-direction:column; gap:10px; max-width:340px; margin:0 auto; }
   .c-act .btn{ width:100%; }
   .pending{ font-style:italic; color:var(--ink-dim); }
+  .t-tipo, .c-tipo{ display:block; font-family:'Cinzel',serif; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--lavender); font-weight:400; line-height:1.5; }
+  .t-tipo{ margin-top:6px; }
+  .c-tipo{ margin:-8px 0 16px; }
+  .cover-ph{ display:flex; align-items:center; justify-content:center; background:radial-gradient(circle at 50% 40%, rgba(165,143,208,.28), rgba(13,8,23,.95) 70%); border:1px solid rgba(202,164,108,.35); color:var(--gold); font-family:'Cinzel',serif; }
+  .cover-ph svg{ width:34%; height:34%; fill:none; stroke:currentColor; stroke-width:1.2; opacity:.8; }
+  .t-cover.cover-ph{ width:88px; height:88px; }
+  .c-cover.cover-ph{ width:min(260px,70vw); aspect-ratio:1; }
+  .soon{ display:flex; align-items:center; justify-content:center; min-height:44px; padding:0 14px; border:1px dashed rgba(202,164,108,.5); border-radius:999px; color:var(--gold); font-family:'Cinzel',serif; font-size:11px; letter-spacing:.14em; text-transform:uppercase; text-align:center; }
 
   /* Reproductor fijo */
   .player{
@@ -320,6 +328,9 @@
      mismo nombre) y agrega un objeto al arreglo. Para reordenar: mueve el
      objeto. El número que se ve es la posición en la lista.
      n: identificador fijo. alt: opcional (si falta, se usa "Portada de" + título).
+     tipo: etiqueta bajo el título (ej. Instrumental). Si archivo_mp3 está vacío, la pieza
+     se muestra como "Próximamente" (sin audio) y el reproductor la salta. Al subir el
+     .mp3 y la portada (.jpg y .webp), llena archivo_mp3 y portada y se activa sola.
      spotify y apple: enlaces https de la pieza. Si están vacíos, el botón se oculta.
      capitulo e inspiracion: si están vacíos o dicen [PENDIENTE], no se muestran.
      Si ninguna pieza tiene capítulo (o inspiración), la columna completa se oculta.
@@ -330,21 +341,51 @@
   };
 
   var CANCIONES = [
-    { n:1, titulo:'Sea en el Infierno como en el Cielo', archivo_mp3:'tema-principal.mp3', portada:'tema-principal-cover.jpg',
-      capitulo:'[PENDIENTE]', inspiracion:'[PENDIENTE]', spotify:'', apple:'' },
-    { n:2, titulo:'The Weight of Wonder - Malakh', archivo_mp3:'the-weight-of-wonder-malakh.mp3', portada:'the-weight-of-wonder-malakh-cover.jpg',
-      capitulo:'[PENDIENTE]', inspiracion:'[PENDIENTE]', spotify:'', apple:'' },
-    { n:3, titulo:'Angélique', archivo_mp3:'angelique.mp3', portada:'angelique-cover.jpg',
-      capitulo:'[PENDIENTE]', inspiracion:'[PENDIENTE]', spotify:'', apple:'' },
-    { n:4, titulo:'Sunlight Through Closed Eyes', archivo_mp3:'sunlight-through-closed-eyes.mp3', portada:'sunlight-through-closed-eyes-cover.jpg',
-      capitulo:'[PENDIENTE]', inspiracion:'[PENDIENTE]', spotify:'', apple:'' },
-    { n:5, titulo:'Three Steps Ahead', archivo_mp3:'three-steps-ahead.mp3', portada:'three-steps-ahead-cover.jpg',
-      capitulo:'[PENDIENTE]', inspiracion:'[PENDIENTE]', spotify:'', apple:'' },
-    { n:6, titulo:'Between Two Worlds', archivo_mp3:'between-two-worlds.mp3', portada:'between-two-worlds-cover.jpg',
-      capitulo:'[PENDIENTE]', inspiracion:'[PENDIENTE]', spotify:'', apple:'' },
-    { n:7, titulo:'The Weight of Silence - Infierno', archivo_mp3:'the-weight-of-silence-infierno.mp3', portada:'the-weight-of-silence-infierno-cover.jpg',
+    { n:1, titulo:'Sea en el Infierno como en el Cielo', tipo:'Instrumental', archivo_mp3:'tema-principal.mp3', portada:'tema-principal-cover.jpg',
+      capitulo:'[PENDIENTE]', inspiracion:'El tema principal de la novela. La atmósfera que envuelve toda la historia y abre la puerta a su mundo.',
+      spotify:'', apple:'' },
+    { n:2, titulo:'The Weight of Wonder - Malakh', tipo:'Instrumental', archivo_mp3:'the-weight-of-wonder-malakh.mp3', portada:'the-weight-of-wonder-malakh-cover.jpg',
+      capitulo:'[PENDIENTE]', inspiracion:'El temperamento de Malakh hecho música. Una curiosidad que no se detiene y una fuerza que no pide permiso.',
+      spotify:'', apple:'' },
+    { n:3, titulo:'Angélique', tipo:'Instrumental', archivo_mp3:'angelique.mp3', portada:'angelique-cover.jpg',
+      capitulo:'[PENDIENTE]', inspiracion:'El retrato musical de Angélique y de la personalidad que la distingue.',
+      spotify:'', apple:'' },
+    { n:4, titulo:'Golden Cage', tipo:'Instrumental', archivo_mp3:'', portada:'',
+      capitulo:'[PENDIENTE]', inspiracion:'Amor y desamor. El enamoramiento y el quiebre de una relación que nunca encontró piso firme. Una jaula que brilla, pero sigue siendo jaula.',
+      spotify:'', apple:'' },
+    { n:5, titulo:'Three Steps Ahead', tipo:'Instrumental con voces', archivo_mp3:'three-steps-ahead.mp3', portada:'three-steps-ahead-cover.jpg',
+      capitulo:'[PENDIENTE]', inspiracion:'La mente que siempre va tres pasos adelante. Calcula, entreteje, manipula.',
+      spotify:'', apple:'' },
+    { n:6, titulo:'Sunlight Through Closed Eyes', tipo:'Instrumental con voces', archivo_mp3:'sunlight-through-closed-eyes.mp3', portada:'sunlight-through-closed-eyes-cover.jpg',
+      capitulo:'[PENDIENTE]', inspiracion:'La plenitud de sentirse abrazado por algo que no se ve. Un consuelo espiritual que no se explica, se siente.',
+      spotify:'', apple:'' },
+    { n:7, titulo:'The Weight of Silence - Infierno', tipo:'Instrumental', archivo_mp3:'the-weight-of-silence-infierno.mp3', portada:'the-weight-of-silence-infierno-cover.jpg',
       alt:'Portada de The Weight of Silence - Infierno: ondas doradas que se congelan en cristales sobre figuras quietas en una llanura violeta',
       capitulo:'[PENDIENTE]', inspiracion:'El infierno no siempre arde. A veces es solo esto: la Voz sigue hablando y nadie la escucha.',
+      spotify:'', apple:'' },
+    { n:8, titulo:'Between Two Worlds', tipo:'Instrumental', archivo_mp3:'between-two-worlds.mp3', portada:'between-two-worlds-cover.jpg',
+      capitulo:'[PENDIENTE]', inspiracion:'El tránsito del personaje principal entre dos territorios, la razón y la percepción espiritual.',
+      spotify:'', apple:'' },
+    { n:9, titulo:'Midnight Pulse', tipo:'Instrumental', archivo_mp3:'', portada:'',
+      capitulo:'[PENDIENTE]', inspiracion:'La tensión entre dos fuerzas opuestas. Quien manipula y lastima frente a quien protege.',
+      spotify:'', apple:'' },
+    { n:10, titulo:'The Voice Guidance', tipo:'Instrumental con voces', archivo_mp3:'', portada:'',
+      capitulo:'[PENDIENTE]', inspiracion:'Los momentos en que la Voz conduce, reta e inspira.',
+      spotify:'', apple:'' },
+    { n:11, titulo:'La Misma Llama', tipo:'Con letra · Inglés, español y francés', archivo_mp3:'', portada:'',
+      capitulo:'[PENDIENTE]', inspiracion:'La primera canción con letra, nacida de los textos del libro. Una visión de amor incondicional que cruza tres idiomas.',
+      spotify:'', apple:'' },
+    { n:12, titulo:'L\'écho de ta Voix', tipo:'Con letra · Francés · Gospel', archivo_mp3:'', portada:'',
+      capitulo:'[PENDIENTE]', inspiracion:'Un gospel en francés con letra inspirada en la novela. La confesión de redención de quien se rinde ante la grandeza y la sabiduría de la Voz. Cierra con un coro doble que se eleva hacia la luz.',
+      spotify:'', apple:'' },
+    { n:13, titulo:'Die of Love', tipo:'Con letra · Inglés, español y francés', archivo_mp3:'', portada:'',
+      capitulo:'[PENDIENTE]', inspiracion:'La canción de la contraparte de la historia. El amor verdadero que, poco a poco, carcome su propia maldad.',
+      spotify:'', apple:'' },
+    { n:14, titulo:'The Story\'s Evolution', tipo:'Instrumental con voces', archivo_mp3:'', portada:'',
+      capitulo:'[PENDIENTE]', inspiracion:'Un recorrido en bloques por las distintas etapas del libro, de principio a fin.',
+      spotify:'', apple:'' },
+    { n:15, titulo:'Door to Paradise', tipo:'Instrumental con voces', archivo_mp3:'', portada:'',
+      capitulo:'[PENDIENTE]', inspiracion:'La puerta al paraíso que se abre a través de los sueños. Un símbolo de meditación profunda.',
       spotify:'', apple:'' }
   ];
   /* ===================== FIN DE LOS DATOS EDITABLES ===================== */
@@ -362,12 +403,15 @@
     var icoPlay = document.getElementById('ico-play'), icoPause = document.getElementById('ico-pause');
     var cont = document.getElementById('cont');
     var mq = window.matchMedia('(min-width:760px)');
-    var idx = 0, srcIdx = -1, announced = -1;
+    function hasAudio(c){ return typeof c.archivo_mp3 === 'string' && c.archivo_mp3 !== ''; }
+    function nextAudio(from){ for(var k = from + 1; k < N; k++){ if(hasAudio(CANCIONES[k])) return k; } return -1; }
+    function prevAudio(from){ for(var k = from - 1; k >= 0; k--){ if(hasAudio(CANCIONES[k])) return k; } return -1; }
+    var idx = Math.max(0, nextAudio(-1)), srcIdx = -1, announced = -1;
 
     function esc(t){ return (t === undefined || t === null || t === '') ? '' : String(t); }
     function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text !== undefined) e.textContent = text; return e; }
     function fmt(t){ if(!isFinite(t) || t < 0) return '--:--'; var m = Math.floor(t/60), s = Math.floor(t%60); return m + ':' + (s < 10 ? '0' : '') + s; }
-    function slug(c){ return String(c.archivo_mp3).replace(/\.[a-z0-9]+$/i,'').replace(/[^a-z0-9-]/gi,'-'); }
+    function slug(c){ var b = hasAudio(c) ? String(c.archivo_mp3).replace(/\.[a-z0-9]+$/i,'') : String(c.titulo).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); return b.replace(/[^a-z0-9]+/gi,'-').replace(/^-+|-+$/g,'').toLowerCase(); }
     function isHttps(u){ return typeof u === 'string' && /^https:\/\//i.test(u); }
     function say(msg){ live.textContent = ''; setTimeout(function(){ live.textContent = msg; }, 60); }
     function isPlaying(){ return srcIdx === idx && !audio.paused && !audio.ended; }
@@ -386,6 +430,11 @@
 
     /* ---------- lista ---------- */
     function cover(c, cls){
+      if(!c.portada){
+        var ph = el('div', cls + ' cover-ph'); ph.setAttribute('aria-hidden', 'true');
+        ph.innerHTML = '<svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2.5"/><circle cx="17" cy="16" r="2.5"/></svg>';
+        return ph;
+      }
       var pic = el('picture');
       var src = el('source'); src.type = 'image/webp'; src.srcset = c.portada.replace(/\.jpe?g$/i, '.webp');
       var img = el('img', cls); img.src = c.portada; img.width = 800; img.height = 800;
@@ -401,6 +450,7 @@
     }
     function anyHas(campo){ for(var k = 0; k < N; k++){ if(has(CANCIONES[k][campo])) return true; } return false; }
     function playBtn(i, cls){
+      if(!hasAudio(CANCIONES[i])) return el('p', 'soon', 'Próximamente');
       var b = el('button', 'btn ' + cls); b.type = 'button'; b.setAttribute('data-play', i);
       b.appendChild(el('span', 'pb-text', 'Escuchar aquí'));
       return b;
@@ -436,7 +486,9 @@
         var r = el('tr'); r.id = slug(c); r.setAttribute('data-i', i);
         var td = el('td'); td.appendChild(cover(c, 't-cover')); r.appendChild(td);
         td = el('td', 't-num', String(i + 1)); r.appendChild(td);
-        var h = el('th', 't-title', c.titulo); h.scope = 'row'; r.appendChild(h);
+        var h = el('th', 't-title', c.titulo); h.scope = 'row';
+        if(has(c.tipo)) h.appendChild(el('span', 't-tipo', c.tipo));
+        r.appendChild(h);
         if(showCap){ td = el('td', 't-text', has(c.capitulo) ? c.capitulo : undefined); r.appendChild(td); }
         if(showIns){ td = el('td', 't-text', has(c.inspiracion) ? c.inspiracion : undefined); r.appendChild(td); }
         td = el('td'); var act = el('div', 't-act');
@@ -454,6 +506,7 @@
         li.appendChild(cover(c, 'c-cover'));
         li.appendChild(el('p', 'c-num', 'Pieza ' + (i + 1)));
         li.appendChild(el('h3', 'c-title', c.titulo));
+        if(has(c.tipo)) li.appendChild(el('p', 'c-tipo', c.tipo));
         if(has(c.capitulo) || has(c.inspiracion)){
           var dl = el('dl', 'c-dl');
           if(has(c.capitulo)){
@@ -486,13 +539,14 @@
       npState.textContent = playing ? 'Suena ahora' : (srcIdx === idx && audio.currentTime > 0 && !audio.ended ? 'En pausa' : 'Lista para escuchar');
       btnPlay.setAttribute('aria-label', playing ? 'Pausar' : 'Reproducir');
       icoPlay.toggleAttribute('hidden', playing); icoPause.toggleAttribute('hidden', !playing);
-      btnPrev.disabled = false; btnNext.disabled = (idx >= N - 1);
+      btnPrev.disabled = false; btnNext.disabled = (nextAudio(idx) < 0);
       var items = lista.querySelectorAll('[data-i]');
       for(var k = 0; k < items.length; k++){
         var it = items[k], i = +it.getAttribute('data-i'), cur = (i === idx && srcIdx === idx);
         it.classList.toggle('is-current', cur);
         if(cur) it.setAttribute('aria-current', 'true'); else it.removeAttribute('aria-current');
-        var b = it.querySelector('[data-play]'), tx = b.querySelector('.pb-text'), pl = (i === idx && playing);
+        var b = it.querySelector('[data-play]'); if(!b) continue;
+        var tx = b.querySelector('.pb-text'), pl = (i === idx && playing);
         tx.textContent = pl ? 'Pausar' : 'Escuchar aquí';
         b.setAttribute('aria-label', (pl ? 'Pausar' : 'Escuchar aquí') + ': ' + CANCIONES[i].titulo);
       }
@@ -522,7 +576,7 @@
       }catch(e){}
     }
     function playIndex(i){
-      if(i < 0 || i >= N) return;
+      if(i < 0 || i >= N || !hasAudio(CANCIONES[i])) return;
       idx = i; setSrc(i); setMeta(); updateUI();
       var p = audio.play();
       if(p && p.catch) p.catch(function(){ updateUI(); say('No se pudo reproducir la pieza. Intenta de nuevo.'); });
@@ -538,14 +592,15 @@
       else audio.pause();
     }
     function go(i, fromSystem){
-      if(i < 0 || i >= N) return;
+      if(i < 0 || i >= N || !hasAudio(CANCIONES[i])) return;
       if(fromSystem || !audio.paused) playIndex(i); else cue(i);
     }
     function prev(fromSystem){
       if(srcIdx === idx && audio.currentTime > 3){ audio.currentTime = 0; paintProgress(); return; }
-      if(idx > 0) go(idx - 1, fromSystem); else if(srcIdx === idx){ audio.currentTime = 0; paintProgress(); }
+      var pv = prevAudio(idx);
+      if(pv >= 0) go(pv, fromSystem); else if(srcIdx === idx){ audio.currentTime = 0; paintProgress(); }
     }
-    function next(fromSystem){ if(idx < N - 1) go(idx + 1, fromSystem); }
+    function next(fromSystem){ var nx = nextAudio(idx); if(nx >= 0) go(nx, fromSystem); }
 
     lista.addEventListener('click', function(e){
       var b = e.target.closest ? e.target.closest('[data-play]') : null;
@@ -553,7 +608,7 @@
       var i = +b.getAttribute('data-play');
       if(i === idx && srcIdx === idx) toggle(); else playIndex(i);
     });
-    document.getElementById('btn-all').addEventListener('click', function(){ cont.checked = true; if(srcIdx === 0){ audio.currentTime = 0; } playIndex(0); });
+    document.getElementById('btn-all').addEventListener('click', function(){ var f = nextAudio(-1); cont.checked = true; if(srcIdx === f){ audio.currentTime = 0; } playIndex(f); });
     btnPlay.addEventListener('click', toggle);
     btnPrev.addEventListener('click', function(){ prev(false); });
     btnNext.addEventListener('click', function(){ next(false); });
@@ -571,7 +626,8 @@
       updateUI();
     });
     audio.addEventListener('ended', function(){
-      if(cont.checked && idx < N - 1){ playIndex(idx + 1); }
+      var nx = nextAudio(idx);
+      if(cont.checked && nx >= 0){ playIndex(nx); }
       else {
         if(cont.checked){ say('Fin del soundtrack. Pulsa Reproducir todo para volver a empezar.'); }
         else { say('Fin de la pieza.'); }
